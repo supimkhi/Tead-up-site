@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tea'd Up Matcha</title>
+<meta name="description" content="Ceremonial grade matcha poured in layers over house made syrups and plant based milk. Order ahead for pickup at the Tea'd Up pop up bar.">
+<meta name="theme-color" content="#DCE6C6">
+<meta property="og:title" content="Tea'd Up Matcha">
+<meta property="og:description" content="Matcha, poured in layers. Order ahead for pickup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://teadup-order-bar.higgsfield.app/">
+<meta property="og:image" content="https://teadup-order-bar.higgsfield.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2313200F'/%3E%3Cpath d='M18 22h28l-3 28a4 4 0 0 1-4 3H25a4 4 0 0 1-4-3z' fill='%23DCE6C6'/%3E%3Cpath d='M20 34h24l-1.6 15.5a3 3 0 0 1-3 2.5H24.6a3 3 0 0 1-3-2.5z' fill='%235C8A2B'/%3E%3Cpath d='M21.5 46h21l-.6 3.5a3 3 0 0 1-3 2.5H25.1a3 3 0 0 1-3-2.5z' fill='%23D93B68'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --milk:#DCE6C6; --foam:#F5F4E6; --paper:#FBFAF2; --ink:#13200F; --ink-soft:#4A5A3F;
+  --matcha:#5C8A2B; --berry:#D93B68; --line:rgba(19,32,15,.16);
+  --display:"Dela Gothic One","Arial Black",Impact,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --r:28px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--milk);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{touch-action:manipulation;cursor:pointer}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,11vw,5.6rem)}
+h2{font-size:clamp(1.8rem,6.5vw,3rem)}
+h3{font-size:1.15rem;line-height:1.1}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.sub{color:var(--ink-soft);margin-top:12px;max-width:52ch;font-size:1.04rem}
+section{scroll-margin-top:60px}
+.sec{padding:56px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:rgba(220,230,198,.92);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.mark{font-family:var(--display);font-size:1.15rem;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.mark span{color:var(--matcha)}
+.nav{display:none;gap:22px;margin-left:auto;font-weight:600;font-size:.95rem}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--ink)}
+.cartbtn{margin-left:auto;border:0;background:var(--ink);color:var(--foam);border-radius:999px;padding:9px 9px 9px 16px;font-weight:600;display:flex;gap:9px;align-items:center;white-space:nowrap}
+.cartbtn b{background:var(--berry);color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:.8rem;font-variant-numeric:tabular-nums;padding:0 7px;transition:transform .2s}
+.cartbtn b.bump{transform:scale(1.3)}
+
+/* hero */
+.hero{padding:30px 0 8px}
+.hero-grid{display:grid;gap:26px;align-items:end}
+.hero .lede{color:var(--ink-soft);font-size:1.1rem;max-width:40ch;margin-top:16px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn-order{border:0;background:var(--berry);color:#fff;border-radius:999px;padding:15px 24px;font-weight:700;font-size:1.02rem;text-decoration:none;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 22px -10px rgba(217,59,104,.8);transition:transform .15s}
+.btn-order:hover{transform:translateY(-1px)}
+.btn-order svg{transition:transform .2s}
+.btn-order:hover svg{transform:translateX(3px)}
+.btn-layers{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.btn-layers i{display:inline-grid;grid-template-rows:repeat(3,4px);gap:2px;width:12px}
+.btn-layers i span{display:block;border-radius:2px}
+.btn-layers:hover{background:var(--ink);color:var(--foam)}
+.hero-art{position:relative;margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--foam);aspect-ratio:16/10}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+.hero-tags{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+.hero-tags span{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(251,250,242,.92);border-radius:999px;padding:5px 10px;display:inline-flex;gap:6px;align-items:center}
+.hero-tags i{width:9px;height:9px;border-radius:50%}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.facts span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--matcha);margin-right:8px;vertical-align:1px}
+
+/* menu */
+.menu-grid{display:grid;gap:16px;margin-top:26px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--foam)}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.03)}
+.card .tag{position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;background:var(--berry);color:#fff;border-radius:999px;padding:4px 9px}
+.card .temp{position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(251,250,242,.94);border-radius:999px;padding:4px 9px}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card .price{font-family:var(--display);font-size:1.25rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .desc{color:var(--ink-soft);font-size:.93rem;line-height:1.4}
+.stack{display:flex;height:12px;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.stack i{display:block;height:100%}
+.stack-key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--ink-soft);margin-top:6px}
+.stack-key span{display:inline-flex;gap:5px;align-items:center}
+.stack-key i{width:8px;height:8px;border-radius:50%;border:1px solid var(--line)}
+.opts{display:flex;flex-direction:column;gap:9px;border-top:1px dashed var(--line);padding-top:12px}
+.opt{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.opt .lab{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);width:54px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg label{border:1.5px solid var(--line);background:var(--foam);border-radius:999px;padding:5px 11px;font-size:.86rem;font-weight:500;user-select:none;cursor:pointer;min-height:34px;display:inline-flex;align-items:center;gap:5px}
+.seg label small{font-size:.74rem;color:var(--ink-soft)}
+.seg label:hover{border-color:var(--ink)}
+.seg input:checked+label{background:var(--ink);color:var(--foam);border-color:var(--ink)}
+.seg input:checked+label small{color:#C9D6B4}
+.seg input:focus-visible+label{outline:3px solid var(--berry);outline-offset:2px}
+.card .acts{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.add{flex:1;border:0;background:var(--berry);color:#fff;border-radius:999px;padding:13px 16px;font-weight:700;transition:transform .1s,background .2s}
+.add:active{transform:scale(.98)}
+.add.done{background:var(--matcha)}
+.see{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:11px 14px;font-weight:600;font-size:.9rem;white-space:nowrap}
+.see:hover{background:var(--ink);color:var(--foam)}
+.menu-note{margin-top:18px;font-size:.88rem;color:var(--ink-soft)}
+
+/* layers */
+.layers{background:var(--foam);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lay-grid{display:grid;gap:22px;margin-top:24px}
+.stage{position:relative;height:420px;border-radius:var(--r);background:radial-gradient(110% 80% at 50% 100%,rgba(92,138,43,.32),transparent 60%),var(--paper);border:1px solid var(--line);overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage .hint{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);pointer-events:none;transition:opacity .5s}
+.stage .now{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(251,250,242,.94);border:1px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;min-height:52px}
+.stage .now i{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid var(--line)}
+.stage .now b{font-weight:700}
+.stage .now span{color:var(--ink-soft);font-size:.9rem}
+.nogl{position:absolute;inset:0;display:none;place-items:center;padding:24px 24px 90px;text-align:center;color:var(--ink-soft);font-weight:500}
+.picker{display:flex;flex-wrap:wrap;gap:6px}
+.picker button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem;display:inline-flex;gap:7px;align-items:center}
+.picker button i{width:10px;height:10px;border-radius:50%}
+.picker button[aria-pressed=true]{background:var(--ink);color:var(--foam);border-color:var(--ink)}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li button{width:100%;text-align:left;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;align-items:start;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;transition:border-color .2s,background .2s,opacity .2s}
+.steps li button .n{grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-weight:500;font-size:.85rem;border:2px solid var(--c,var(--ink));background:var(--paper)}
+.steps li button b{font-weight:700}
+.steps li button span{color:var(--ink-soft);font-size:.9rem;line-height:1.35}
+.steps li button.past .n{background:var(--c);color:var(--ink)}
+.steps li button.cur{border-color:var(--ink);background:#fff}
+.steps li button.cur .n{background:var(--c)}
+.steps li button.future{opacity:.55}
+.lay-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.pour{border:0;background:var(--ink);color:var(--foam);border-radius:999px;padding:12px 20px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.stepbtn{border:1.5px solid var(--ink);background:transparent;border-radius:999px;width:44px;height:44px;display:grid;place-items:center;font-size:1.1rem}
+.stepbtn:disabled{opacity:.35;cursor:not-allowed}
+.lay-add{margin-left:auto;border:0;background:var(--berry);color:#fff;border-radius:999px;padding:12px 18px;font-weight:700}
+.lay-add.done{background:var(--matcha)}
+
+/* ingredients */
+.ing-grid{display:grid;gap:22px;margin-top:24px;align-items:start}
+.ing-art{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:var(--foam)}
+.ing-art img{width:100%;height:100%;object-fit:cover}
+.ings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ing{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;font-size:.92rem}
+.ing i{width:16px;height:16px;border-radius:50%;flex:none;margin-top:2px;border:1px solid var(--line)}
+.ing b{display:block;font-weight:700;line-height:1.2}
+.ing small{display:block;color:var(--ink-soft);font-size:.78rem;line-height:1.3;margin-top:2px}
+.ing[aria-pressed=true]{border-color:var(--ink);background:#fff;box-shadow:0 0 0 2px var(--ink) inset}
+.ing-out{margin-top:14px;min-height:3.2em;padding:14px 16px;border-radius:16px;background:var(--ink);color:var(--foam);font-size:.95rem}
+.ing-out b{color:#CFE3A6}
+.ing-out a{color:#fff;font-weight:600}
+
+/* popups */
+.pop-grid{display:grid;gap:24px;margin-top:24px;align-items:start}
+.blank{color:var(--matcha);border-bottom:.09em solid var(--ink);display:inline-block;padding:0 .08em}
+.series{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.series li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.series b{font-family:var(--display);font-weight:400;font-size:1.05rem}
+.series span{color:var(--ink-soft);text-align:right;font-size:.94rem}
+.bar-art{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;position:relative}
+.bar-art img{width:100%;height:100%;object-fit:cover}
+.bar-art figcaption{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;background:var(--paper);border-radius:999px;padding:5px 10px}
+.oat{margin-top:22px;font-family:var(--display);font-size:clamp(1.2rem,4.6vw,1.7rem);line-height:1.1}
+.oat span{color:var(--matcha)}
+
+/* visit */
+.visit{background:var(--ink);color:var(--foam)}
+.visit .sub,.visit .eyebrow{color:#B9C7A4}
+.loc-grid{display:grid;gap:12px;margin-top:24px}
+.loc{border:1px solid rgba(245,244,230,.22);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.loc h3{color:#fff}
+.loc address{font-style:normal;color:#D9E2C8;line-height:1.45}
+.loc .hrs{font-family:var(--mono);font-size:.8rem;color:#B9C7A4}
+.loc a{font-weight:600;font-size:.92rem;margin-top:4px}
+.contact{display:grid;gap:12px;margin-top:22px}
+.contact a,.contact div{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid rgba(245,244,230,.22);border-radius:18px;padding:14px 16px}
+.contact a:hover{border-color:var(--foam)}
+.contact span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#B9C7A4}
+.contact b{font-size:1.08rem;font-weight:700;color:#fff}
+.sample{margin-top:18px;font-size:.84rem;color:#B9C7A4}
+footer{background:var(--ink);color:#B9C7A4;border-top:1px solid rgba(245,244,230,.15);padding:22px 0 calc(30px + env(safe-area-inset-bottom));font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(19,32,15,.45);z-index:40;opacity:0;transition:opacity .25s;pointer-events:none}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);z-index:41;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px -30px rgba(19,32,15,.6)}
+.drawer.on{transform:none}
+.drawer[hidden]{display:flex;visibility:hidden}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dr-head h2{font-size:1.5rem}
+.x{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:transparent;font-size:1.3rem;display:grid;place-items:center}
+.x:hover{border-color:var(--ink)}
+.dr-body{flex:1;overflow-y:auto;padding:16px 18px;overscroll-behavior:contain}
+.dr-foot{border-top:1px solid var(--line);padding:14px 18px calc(16px + env(safe-area-inset-bottom));background:var(--paper)}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:50% 62%}
+.line b{display:block;font-weight:700;line-height:1.2}
+.line small{display:block;color:var(--ink-soft);font-size:.8rem;line-height:1.3}
+.line .lp{font-family:var(--mono);font-size:.82rem;margin-top:2px;display:block}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1rem;display:grid;place-items:center;line-height:1}
+.qty button:hover{border-color:var(--ink)}
+.qty output{min-width:1.2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.empty{border:1.5px dashed var(--line);border-radius:18px;padding:22px;color:var(--ink-soft);text-align:center}
+.empty button{margin-top:10px;border:0;background:var(--ink);color:var(--foam);border-radius:999px;padding:10px 16px;font-weight:600}
+.pickup{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.pickup h3{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:500}
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-weight:600;font-size:.88rem}
+.f input,.f select,.f textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;font-size:16px}
+.f textarea{resize:vertical;min-height:62px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(217,59,104,.35)}
+.f .err{color:#B0183F;font-size:.82rem;display:none}
+.f.bad .err{display:block}
+.f.bad input,.f.bad select{border-color:#B0183F}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.tot span{color:var(--ink-soft)}
+.tot b{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.place{width:100%;border:0;background:var(--berry);color:#fff;border-radius:999px;padding:15px 20px;font-weight:700;font-size:1.02rem}
+.place[disabled]{opacity:.45;cursor:not-allowed}
+.paynote{margin-top:8px;font-size:.8rem;color:var(--ink-soft);text-align:center}
+.conf{text-align:center;padding:10px 0}
+.conf .code{font-family:var(--display);font-size:2.6rem;letter-spacing:.04em;margin:10px 0 4px;color:var(--matcha)}
+.conf .ticket{margin:18px 0 0;text-align:left;background:var(--foam);font-family:var(--mono);font-size:.8rem;line-height:1.55;padding:16px 16px 24px;white-space:pre-wrap;word-break:break-word;
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 8px 0,#000 7px,transparent 7.5px) bottom left/16px 10px repeat-x;
+  mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 8px 0,#000 7px,transparent 7.5px) bottom left/16px 10px repeat-x}
+.conf .again{margin-top:12px;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:12px 18px;font-weight:700;width:100%}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--ink);color:var(--foam);border-radius:999px;padding:10px 10px 10px 18px;display:flex;gap:12px;align-items:center;z-index:35;transition:transform .3s;box-shadow:0 14px 30px -14px rgba(19,32,15,.7);max-width:calc(100% - 24px)}
+.toast.on{transform:translate(-50%,0)}
+.toast button{border:0;background:var(--berry);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;white-space:nowrap}
+.toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+@media (min-width:640px){
+  .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ings{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .loc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .contact{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:920px){
+  .nav{display:flex}
+  .cartbtn{margin-left:8px}
+  .hero{padding-top:44px}
+  .hero-grid{grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+  .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lay-grid{grid-template-columns:1.05fr 1fr;gap:38px;align-items:start}
+  .stage{height:600px;position:sticky;top:80px}
+  .ing-grid{grid-template-columns:1fr 1fr;gap:36px}
+  .ings{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pop-grid{grid-template-columns:1fr 440px;gap:48px}
+  .sec{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Tea'd Up, back to top">TEA'D <span>UP</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#menu">Menu</a><a href="#layers">Layer by layer</a><a href="#ingredients">Ingredients</a><a href="#visit">Visit</a>
+    </nav>
+    <button class="cartbtn" id="cart-open" type="button" aria-haspopup="dialog" aria-controls="drawer">Pickup cart <b id="cart-count">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Ceremonial grade matcha pop up</p>
+        <h1 style="margin-top:12px">Matcha, poured in layers.</h1>
+        <p class="lede">House made syrup on the bottom, cold plant based milk in the middle, whisked ceremonial matcha on top. Order ahead and pick it up at the bar.</p>
+        <div class="ctas">
+          <a class="btn-order" href="#menu">Order for pickup <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn-layers" href="#layers"><i aria-hidden="true"><span style="background:#7BA238"></span><span style="background:#EDE0C4"></span><span style="background:#D93B48"></span></i>Watch it layer</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/hero.webp" width="1280" height="720" alt="Three layered iced matcha lattes on a marble counter: strawberry, blueberry with cold foam, and peach, each topped with green matcha.">
+        <div class="hero-tags" aria-hidden="true">
+          <span><i style="background:#D93B48"></i>Strawberry shortcake</span>
+          <span><i style="background:#6B5BC0"></i>Blueberry milk</span>
+          <span><i style="background:#F2A33A"></i>Peach cobbler</span>
+        </div>
+      </figure>
+    </div>
+    <div class="facts"><span>Ceremonial grade</span><span>Made to order</span><span>No upcharge on oat</span><span>Atlanta · Orlando · Nashville</span></div>
+  </div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="wrap">
+    <p class="eyebrow">The menu</p>
+    <h2 style="margin-top:8px">Six cups. Every one layered.</h2>
+    <p class="sub">Pick your milk and size, then add it to your pickup cart. Every drink is $5 for 16 oz.</p>
+    <div class="menu-grid" id="menu-grid"></div>
+    <p class="menu-note">Prices are placeholders for this site. 20 oz adds $1, an extra scoop of matcha adds $1.50, and oat, almond or coconut milk never costs extra.</p>
+  </div>
+</section>
+
+<section class="sec layers" id="layers">
+  <div class="wrap">
+    <p class="eyebrow">Layer by layer</p>
+    <h2 style="margin-top:8px">Watch your cup come together.</h2>
+    <p class="sub">Pick a drink and pour it the way we build it at the bar, one layer at a time. Drag the cup to spin it.</p>
+    <div class="lay-grid">
+      <div class="stage" id="stage">
+        <canvas id="cup-canvas" role="img" aria-label="3D cup showing the drink's layers"></canvas>
+        <div class="hint" id="hint" aria-hidden="true">Drag to spin</div>
+        <div class="nogl" id="nogl">3D preview is unavailable on this device. The layer list still walks you through every pour.</div>
+        <div class="now" aria-live="polite"><i id="now-dot"></i><div><b id="now-name">Ready to pour</b><br><span id="now-text">Press pour to build it layer by layer.</span></div></div>
+      </div>
+      <div>
+        <div class="picker" id="picker" role="group" aria-label="Choose a drink"></div>
+        <ol class="steps" id="steps"></ol>
+        <div class="lay-ctrl">
+          <button class="pour" id="pour" type="button"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Pour it</span></button>
+          <button class="stepbtn" id="prev" type="button" aria-label="Previous layer">&#8249;</button>
+          <button class="stepbtn" id="next" type="button" aria-label="Next layer">&#8250;</button>
+          <button class="lay-add" id="lay-add" type="button">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ingredients">
+  <div class="wrap">
+    <p class="eyebrow">Every ingredient</p>
+    <h2 style="margin-top:8px">What goes in the cup.</h2>
+    <p class="sub">Fifteen ingredients make the whole menu. Tap one to see which drinks it's in.</p>
+    <div class="ing-grid">
+      <figure class="ing-art" style="margin:0"><img src="assets/ingredients.webp" width="1280" height="720" loading="lazy" alt="A flat lay of matcha powder, a bamboo whisk, oat milk, almonds, coconut, strawberries, blueberries, a peach, vanilla beans, graham crackers, a small pumpkin with cinnamon, marshmallow fluff, cold foam, ice and jars of syrup."></figure>
+      <div>
+        <div class="ings" id="ings" role="group" aria-label="Ingredients"></div>
+        <p class="ing-out" id="ing-out" aria-live="polite">Tap an ingredient above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="popups">
+  <div class="wrap">
+    <h2>Matcha &amp; <span class="blank" id="blank">Mats</span></h2>
+    <p class="sub">Our pop up series pairs fresh matcha with something worth showing up for.</p>
+    <div class="pop-grid">
+      <div>
+        <ul class="series">
+          <li><b>Matcha &amp; Mats</b><span>Pilates, then a pour</span></li>
+          <li><b>Matcha &amp; Music</b><span>Sets, sips, good people</span></li>
+          <li><b>Matcha &amp; Run Club</b><span>Clean energy after the miles</span></li>
+          <li><b>Matcha &amp; Meditation</b><span>Slow down first</span></li>
+          <li><b>Matcha &amp; Cold Plunge</b><span>Recovery days</span></li>
+          <li><b>Matcha &amp; Networking</b><span>Founders and builders</span></li>
+        </ul>
+        <p class="oat">We don't charge extra for <span>oat milk.</span></p>
+      </div>
+      <figure class="bar-art"><img src="assets/bar.webp" width="1024" height="768" loading="lazy" alt="A small matcha pop up bar with a black counter, syrup bottles and a bamboo whisk, framed by palms in a sunlit loft."><figcaption>The pop up bar</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec visit" id="visit">
+  <div class="wrap">
+    <p class="eyebrow">Visit and pickup</p>
+    <h2 style="margin-top:8px;color:#fff">Find the bar.</h2>
+    <p class="sub">Pickup orders are ready at the counter. Say your name or show your pickup code.</p>
+    <div class="loc-grid" id="locs"></div>
+    <div class="contact">
+      <a href="tel:+14045550142"><span>Call</span><b>(404) 555&#8209;0142</b></a>
+      <a href="sms:+14045550186"><span>Text an order question</span><b>(404) 555&#8209;0186</b></a>
+      <a href="mailto:hello@teadupmatcha.example"><span>Email and bookings</span><b>hello@teadupmatcha.example</b></a>
+    </div>
+    <p class="sample">Addresses, phone numbers and email on this page are sample details for the site preview.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Tea'd Up. Matcha first, always.</span>
+    <span>Atlanta · Orlando · Nashville</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-text">Added</span><button type="button" id="toast-open">View cart</button></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden>
+  <div class="dr-head">
+    <h2 id="dr-title">Pickup cart</h2>
+    <button class="x" id="cart-close" type="button" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="dr-body" id="dr-body">
+    <div id="cart-view">
+      <div id="lines"></div>
+      <form class="pickup" id="pickup" novalidate>
+        <h3>Pickup details</h3>
+        <div class="f"><label for="p-loc">Pickup at</label><select id="p-loc"></select></div>
+        <div class="f" id="f-time"><label for="p-time">Pickup time</label><select id="p-time" required></select><span class="err">Pick a time.</span></div>
+        <div class="row2">
+          <div class="f" id="f-name"><label for="p-name">Name</label><input id="p-name" maxlength="40" autocomplete="given-name" required><span class="err">Add a name for the cup.</span></div>
+          <div class="f" id="f-phone"><label for="p-phone">Mobile</label><input id="p-phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="(404) 555 0100" required><span class="err">Use a 10 digit US number.</span></div>
+        </div>
+        <div class="f"><label for="p-note">Note (optional)</label><textarea id="p-note" maxlength="160" placeholder="Light ice, extra sweet"></textarea></div>
+      </form>
+    </div>
+    <div id="conf-view" hidden></div>
+  </div>
+  <div class="dr-foot" id="dr-foot">
+    <div class="tot"><span>Total, pay at pickup</span><b id="total">$0.00</b></div>
+    <button class="place" id="place" type="button">Place pickup order</button>
+    <p class="paynote">No payment online. Card, cash or tap at the counter.</p>
+  </div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+var money = function(n){ return "$" + n.toFixed(2); };
+var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+
+/* ---------- ingredients (every one used on the menu) ---------- */
+var ING = {
+  matcha:    {n:"Ceremonial matcha", c:"#7BA238", d:"Stone ground, whisked to order"},
+  oat:       {n:"Oat milk", c:"#EDE0C4", d:"Our default. Never extra"},
+  almond:    {n:"Almond milk", c:"#F2E8D6", d:"Swap into any cup"},
+  coconut:   {n:"Coconut milk", c:"#FBF9F0", d:"Swap into any cup"},
+  vanilla:   {n:"Toasted vanilla syrup", c:"#C9954A", d:"Vanilla bean, caramelized"},
+  strawberry:{n:"Strawberry shortcake syrup", c:"#D93B48", d:"Fresh berries, buttery finish"},
+  blueberry: {n:"Blueberry milk", c:"#6B5BC0", d:"Blueberries blended into milk"},
+  peach:     {n:"Peach syrup", c:"#F2A33A", d:"Ripe peaches, slow cooked"},
+  graham:    {n:"Graham cracker", c:"#B98A55", d:"Crumbled on top"},
+  pumpkin:   {n:"Pumpkin spice syrup", c:"#C9682A", d:"Real pumpkin, warm spice"},
+  cinnamon:  {n:"Cinnamon", c:"#8A4F2A", d:"Dusted over the foam"},
+  coldfoam:  {n:"Vanilla cold foam", c:"#FBF6E8", d:"Whipped cream and vanilla"},
+  fluff:     {n:"Marshmallow fluff", c:"#FFFFFF", d:"Served on the side"},
+  cane:      {n:"Cane sugar syrup", c:"#EADBB8", d:"Ask to make it sweet"},
+  ice:       {n:"Ice", c:"#E6F0F2", d:"Lots, unless you say light"}
+};
+
+/* ---------- menu: layers listed bottom to top, in pour order ---------- */
+function L(k,a,b,t){ return {k:k, a:a, b:b, t:t||"liquid"}; }
+var DRINKS = [
+  {id:"plain", name:"Plain Jane", img:"plain", temp:"iced", desc:"Plain matcha latte. Balanced, cool, classy.", sweet:true,
+   layers:[L("oat",0,.5), L("ice",0,0,"ice"), L("matcha",.5,.86)], extra:["cane"]},
+  {id:"toasted", name:"I'm Toasted", img:"toasted", temp:"iced", desc:"Toasted vanilla matcha latte.",
+   layers:[L("vanilla",0,.14), L("oat",.14,.5), L("ice",0,0,"ice"), L("matcha",.5,.86)]},
+  {id:"berry", name:"Berry Thirsty", img:"berry", temp:"iced", desc:"Our fan favorite strawberry shortcake matcha under vanilla cold foam.",
+   layers:[L("strawberry",0,.2), L("oat",.2,.48), L("ice",0,0,"ice"), L("matcha",.48,.76), L("coldfoam",.76,.95,"foam"), L("matcha",0,0,"dust")]},
+  {id:"blue", name:"Blue'd Up", img:"blue", temp:"iced", desc:"Blueberry milk and vanilla cold foam on a slightly sweet matcha latte. Marshmallow fluff on the side.",
+   layers:[L("blueberry",0,.44), L("ice",0,0,"ice"), L("matcha",.44,.76), L("coldfoam",.76,.96,"foam"), L("fluff",0,0,"side")]},
+  {id:"peach", name:"GA Peach Cobbler", img:"peach", temp:"iced", desc:"Peach syrup, your choice of milk, graham cracker comfort and ceremonial matcha on top. Tastes like grandma's house.",
+   layers:[L("peach",0,.18), L("oat",.18,.5), L("ice",0,0,"ice"), L("matcha",.5,.86), L("graham",0,0,"dust")]},
+  {id:"pumpkin", name:"Pumpkin Spice", img:"pumpkin", temp:"hot", tag:"Limited", desc:"You know it, you love it, but make it matcha.",
+   layers:[L("pumpkin",0,.16), L("oat",.16,.56), L("matcha",.56,.84), L("cinnamon",0,0,"dust")]}
+];
+var STEPTEXT = {
+  vanilla:"Toasted vanilla syrup goes in first so it settles on the bottom.",
+  strawberry:"Strawberry shortcake syrup sinks to the bottom and stays there.",
+  blueberry:"Blueberry milk fills the bottom half. It is the base and the milk in one.",
+  peach:"Slow cooked peach syrup lines the bottom of the cup.",
+  pumpkin:"Pumpkin spice syrup goes in the mug first.",
+  oat:"Cold milk is poured gently so it floats over the syrup. Oat is free, or swap almond or coconut.",
+  ice:"A full scoop of ice. It slows the matcha down so the layers stay clean.",
+  matcha:"Ceremonial matcha, whisked to order, poured slowly over the ice so it sits on top.",
+  coldfoam:"Vanilla cold foam is spooned on as a soft cap.",
+  fluff:"Marshmallow fluff comes on the side for dipping.",
+  graham:"Crumbled graham cracker on top, for the cobbler crust.",
+  cinnamon:"A dusting of cinnamon over the matcha foam."
+};
+var HOT_OAT = "Steamed oat milk for a hot pour. Almond and coconut work too.";
+var HOT_MATCHA = "Whisked matcha is poured through the milk and finished with microfoam.";
+function stepText(d, l){
+  if(d.temp==="hot" && l.k==="oat") return HOT_OAT;
+  if(d.temp==="hot" && l.k==="matcha") return HOT_MATCHA;
+  if(l.t==="dust" && l.k==="matcha") return "A dusting of matcha powder over the cold foam.";
+  return STEPTEXT[l.k] || "";
+}
+function ingsOf(d){
+  var s = []; d.layers.forEach(function(l){ if(s.indexOf(l.k)<0) s.push(l.k); });
+  (d.extra||[]).forEach(function(k){ if(s.indexOf(k)<0) s.push(k); });
+  return s;
+}
+
+var OPTS = {
+  milk: {lab:"Milk", o:{oat:{n:"Oat"}, almond:{n:"Almond"}, coconut:{n:"Coconut"}}},
+  size: {lab:"Size", o:{16:{n:"16 oz"}, 20:{n:"20 oz", p:1}}},
+  extra:{lab:"Matcha", o:{no:{n:"Standard"}, yes:{n:"Extra scoop", p:1.5}}},
+  sweet:{lab:"Sweet", o:{no:{n:"As is"}, yes:{n:"Make it sweet"}}}
+};
+var BASE = 5;
+var byId = {}; DRINKS.forEach(function(d){ byId[d.id] = d; });
+function priceOf(it){ return BASE + (OPTS.size.o[it.size].p||0) + (OPTS.extra.o[it.extra].p||0); }
+function optLine(it){
+  var d = byId[it.id], p = [OPTS.size.o[it.size].n, d.temp, OPTS.milk.o[it.milk].n.toLowerCase()+" milk"];
+  if(it.extra==="yes") p.push("extra scoop");
+  if(it.sweet==="yes") p.push("made sweet");
+  return p.join(", ");
+}
+function keyOf(it){ return [it.id,it.milk,it.size,it.extra,it.sweet||"no"].join("|"); }
+function validItem(it){
+  return it && byId[it.id] && OPTS.milk.o[it.milk] && OPTS.size.o[it.size] && OPTS.extra.o[it.extra] && (!it.sweet || OPTS.sweet.o[it.sweet]) && it.qty>0;
+}
+
+/* ---------- state + storage ---------- */
+var KEY = "teadup-pickup";
+var cart = [], form = {loc:"atl", name:"", phone:"", note:""}, lastOrder = null;
+try{
+  var sv = JSON.parse(localStorage.getItem(KEY)||"null");
+  if(sv){
+    if(Array.isArray(sv.cart)) cart = sv.cart.filter(validItem).map(function(i){ i.qty = Math.min(20, Math.floor(i.qty)); return i; });
+    if(sv.form) ["loc","name","phone","note"].forEach(function(k){ if(typeof sv.form[k]==="string") form[k] = sv.form[k].slice(0,160); });
+  }
+}catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({cart:cart, form:form})); }catch(e){} }
+
+/* ---------- menu cards ---------- */
+function stackHTML(d){
+  var parts = d.layers.filter(function(l){ return l.t==="liquid"||l.t==="foam"; });
+  return '<div class="stack" aria-hidden="true">'+parts.map(function(l){
+    return '<i style="width:'+((l.b-l.a)*100).toFixed(1)+'%;background:'+ING[l.k].c+'"></i>'; }).join("")+'</div>'+
+    '<div class="stack-key">'+d.layers.map(function(l){
+      return '<span><i style="background:'+ING[l.k].c+'"></i>'+esc(ING[l.k].n)+'</span>'; }).join("")+'</div>';
+}
+function segHTML(d, g){
+  var o = OPTS[g], h = '<div class="opt" role="radiogroup" aria-label="'+o.lab+'"><span class="lab" aria-hidden="true">'+o.lab+'</span><div class="seg">';
+  Object.keys(o.o).forEach(function(k,ix){
+    var id = "o-"+d.id+"-"+g+"-"+k;
+    h += '<input type="radio" name="'+d.id+"-"+g+'" id="'+id+'" value="'+k+'" data-g="'+g+'"'+(ix===0?" checked":"")+'>'+
+         '<label for="'+id+'">'+o.o[k].n+(o.o[k].p?' <small>+'+money(o.o[k].p)+'</small>':'')+'</label>';
+  });
+  return h + '</div></div>';
+}
+$("menu-grid").innerHTML = DRINKS.map(function(d){
+  return '<article class="card" data-id="'+d.id+'" aria-labelledby="t-'+d.id+'">'+
+    '<div class="ph"><img src="assets/'+d.img+'.webp" width="768" height="1024" loading="lazy" alt="'+esc(d.name)+', showing its layers in the cup">'+
+    (d.tag?'<span class="tag">'+d.tag+'</span>':'')+'<span class="temp">'+(d.temp==="hot"?"Hot":"Iced")+'</span></div>'+
+    '<div class="body"><div class="top"><h3 id="t-'+d.id+'">'+esc(d.name)+'</h3><span class="price" data-price>'+money(BASE)+'</span></div>'+
+    '<p class="desc">'+esc(d.desc)+'</p>'+stackHTML(d)+
+    '<div class="opts">'+segHTML(d,"milk")+segHTML(d,"size")+segHTML(d,"extra")+(d.sweet?segHTML(d,"sweet"):"")+'</div>'+
+    '<div class="acts"><button class="add" type="button" data-add>Add to cart</button><button class="see" type="button" data-see>See layers</button></div>'+
+    '</div></article>';
+}).join("");
+function cardItem(card){
+  var it = {id:card.dataset.id, qty:1};
+  card.querySelectorAll("input:checked").forEach(function(i){ it[i.dataset.g] = i.value; });
+  if(!byId[it.id].sweet) delete it.sweet;
+  return it;
+}
+$("menu-grid").addEventListener("change", function(e){
+  var card = e.target.closest(".card"); if(!card) return;
+  card.querySelector("[data-price]").textContent = money(priceOf(cardItem(card)));
+});
+$("menu-grid").addEventListener("click", function(e){
+  var card = e.target.closest(".card"); if(!card) return;
+  if(e.target.closest("[data-add]")){ addItem(cardItem(card), e.target.closest("[data-add]")); }
+  if(e.target.closest("[data-see]")){ selectDrink(card.dataset.id, true); $("layers").scrollIntoView({behavior:reduced?"auto":"smooth"}); }
+});
+
+/* ---------- cart ---------- */
+var toastTimer;
+function addItem(it, btn){
+  var k = keyOf(it), hit = null;
+  cart.forEach(function(c){ if(keyOf(c)===k) hit = c; });
+  if(hit) hit.qty = Math.min(20, hit.qty+1); else cart.push(it);
+  save(); renderCart();
+  var b = $("cart-count"); b.classList.add("bump"); setTimeout(function(){ b.classList.remove("bump"); }, 220);
+  if(btn){ var t = btn.textContent; btn.textContent = "Added"; btn.classList.add("done");
+    setTimeout(function(){ btn.textContent = t; btn.classList.remove("done"); }, 1200); }
+  $("toast-text").textContent = byId[it.id].name + " added";
+  $("toast").classList.add("on"); clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ $("toast").classList.remove("on"); }, 3200);
+}
+$("toast-open").addEventListener("click", function(){ $("toast").classList.remove("on"); openCart(); });
+function count(){ return cart.reduce(function(t,i){ return t+i.qty; }, 0); }
+function total(){ return cart.reduce(function(t,i){ return t+priceOf(i)*i.qty; }, 0); }
+function renderCart(){
+  var n = count();
+  $("cart-count").textContent = n;
+  $("cart-open").setAttribute("aria-label", "Pickup cart, " + n + (n===1?" drink":" drinks"));
+  $("lines").innerHTML = cart.length ? cart.map(function(i,ix){
+    var d = byId[i.id];
+    return '<div class="line"><img src="assets/'+d.img+'.webp" alt="" width="56" height="56"><div><b>'+esc(d.name)+'</b><small>'+esc(optLine(i))+'</small>'+
+      '<span class="lp">'+money(priceOf(i)*i.qty)+'</span></div>'+
+      '<div class="qty"><button type="button" data-ix="'+ix+'" data-d="-1" aria-label="Remove one '+esc(d.name)+'">&minus;</button><output>'+i.qty+'</output>'+
+      '<button type="button" data-ix="'+ix+'" data-d="1" aria-label="Add one more '+esc(d.name)+'">+</button></div></div>';
+  }).join("") : '<div class="empty">Your pickup cart is empty.<br><button type="button" id="go-menu">Browse the menu</button></div>';
+  $("pickup").hidden = !cart.length;
+  $("total").textContent = money(total());
+  $("place").disabled = !cart.length;
+}
+$("lines").addEventListener("click", function(e){
+  if(e.target.id==="go-menu"){ closeCart(); $("menu").scrollIntoView({behavior:reduced?"auto":"smooth"}); return; }
+  var b = e.target.closest("button[data-ix]"); if(!b) return;
+  var ix = +b.dataset.ix, it = cart[ix]; if(!it) return;
+  it.qty = Math.min(20, it.qty + (+b.dataset.d));
+  var gone = it.qty<=0; if(gone) cart.splice(ix,1);
+  save(); renderCart();
+  var again = $("lines").querySelector('button[data-ix="'+(gone?Math.min(ix,cart.length-1):ix)+'"][data-d="'+b.dataset.d+'"]');
+  (again || $("cart-close")).focus();
+});
+
+/* ---------- locations + pickup times (sample details) ---------- */
+var LOCS = [
+  {id:"atl", city:"Atlanta", venue:"Westside Makers Hall", addr:"210 Foundry Row NW<br>Atlanta, GA 30318", days:[4,5,6,0], hrs:"Thu to Sun, 8:00 AM to 3:00 PM"},
+  {id:"orl", city:"Orlando", venue:"Lakeview Market", addr:"88 Lantern Lane<br>Orlando, FL 32801", days:[6,0], hrs:"Sat and Sun, 8:00 AM to 3:00 PM"},
+  {id:"nsh", city:"Nashville", venue:"Cumberland Yard", addr:"415 Riverbend Street<br>Nashville, TN 37203", days:[5,6], hrs:"Fri and Sat, 8:00 AM to 3:00 PM"}
+];
+var OPEN = 8*60, CLOSE = 15*60;
+$("locs").innerHTML = LOCS.map(function(l){
+  return '<div class="loc"><p class="eyebrow">'+l.city+'</p><h3>Tea\'d Up at '+l.venue+'</h3><address>'+l.addr+'</address><p class="hrs">'+l.hrs+'</p>'+
+    '<a href="https://maps.google.com/?q='+encodeURIComponent(l.addr.replace("<br>",", "))+'" target="_blank" rel="noopener">Directions</a></div>';
+}).join("");
+$("p-loc").innerHTML = LOCS.map(function(l){ return '<option value="'+l.id+'">'+l.city+', '+l.venue+'</option>'; }).join("");
+function fmtTime(m){ var h = Math.floor(m/60), mm = m%60, ap = h>=12?"PM":"AM"; h = h%12||12; return h+":"+(mm<10?"0":"")+mm+" "+ap; }
+function slots(){
+  var loc = LOCS.filter(function(l){ return l.id===$("p-loc").value; })[0] || LOCS[0];
+  var now = new Date(), out = [], days = 0;
+  for(var add=0; add<14 && days<2; add++){
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate()+add);
+    if(loc.days.indexOf(d.getDay())<0) continue;
+    var start = OPEN;
+    if(add===0){ var nm = now.getHours()*60+now.getMinutes()+15; start = Math.max(OPEN, Math.ceil(nm/15)*15); }
+    if(start > CLOSE-15) continue;
+    var label = add===0 ? "Today" : add===1 ? "Tomorrow" : d.toLocaleDateString("en-US",{weekday:"short", month:"short", day:"numeric"});
+    var g = '<optgroup label="'+label+'">';
+    for(var m=start; m<=CLOSE-15; m+=15){
+      var v = d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+" "+m;
+      g += '<option value="'+v+'">'+label+", "+fmtTime(m)+'</option>';
+    }
+    out.push(g+'</optgroup>'); days++;
+  }
+  var cur = $("p-time").value;
+  $("p-time").innerHTML = out.join("");
+  if(cur && $("p-time").querySelector('option[value="'+cur+'"]')) $("p-time").value = cur;
+}
+$("p-loc").value = LOCS.some(function(l){ return l.id===form.loc; }) ? form.loc : "atl";
+$("p-name").value = form.name; $("p-phone").value = form.phone; $("p-note").value = form.note;
+$("p-loc").addEventListener("change", function(){ form.loc = this.value; slots(); save(); });
+[["p-name","name"],["p-phone","phone"],["p-note","note"]].forEach(function(p){
+  $(p[0]).addEventListener("input", function(){ form[p[1]] = this.value; this.closest(".f").classList.remove("bad"); save(); });
+});
+function digits(s){ var d = s.replace(/\D/g,""); if(d.length===11 && d[0]==="1") d = d.slice(1); return d; }
+
+/* ---------- drawer ---------- */
+var lastFocus = null;
+function focusables(){ return Array.prototype.filter.call($("drawer").querySelectorAll("button,select,input,textarea,a[href]"), function(el){ return !el.disabled && el.offsetParent!==null; }); }
+function openCart(){
+  lastFocus = document.activeElement;
+  slots();
+  $("drawer").hidden = false;
+  requestAnimationFrame(function(){ $("drawer").classList.add("on"); $("scrim").classList.add("on"); });
+  document.body.classList.add("locked");
+  setTimeout(function(){ $("cart-close").focus(); }, reduced?0:60);
+}
+function closeCart(){
+  $("drawer").classList.remove("on"); $("scrim").classList.remove("on");
+  document.body.classList.remove("locked");
+  setTimeout(function(){ if(!$("drawer").classList.contains("on")) $("drawer").hidden = true; }, reduced?0:320);
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$("cart-open").addEventListener("click", openCart);
+$("cart-close").addEventListener("click", closeCart);
+$("scrim").addEventListener("click", closeCart);
+document.addEventListener("keydown", function(e){
+  if(!$("drawer").classList.contains("on")) return;
+  if(e.key==="Escape"){ closeCart(); return; }
+  if(e.key==="Tab"){
+    var f = focusables(); if(!f.length) return;
+    if(e.shiftKey && document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey && document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+  }
+});
+
+/* ---------- place order ---------- */
+function ticket(o){
+  var loc = LOCS.filter(function(l){ return l.id===o.loc; })[0];
+  var t = ["TEA'D UP PICKUP", "Code: "+o.code, "................................", "Name: "+o.name, "Pickup: "+o.when, "At: "+loc.city+", "+loc.venue, ""];
+  o.items.forEach(function(i){ t.push(i.qty+" x "+byId[i.id].name+" ("+optLine(i)+")"); t.push("      "+money(priceOf(i)*i.qty)); });
+  t.push("................................", "TOTAL  "+money(o.total)+"  pay at pickup");
+  if(o.note) t.push("", "Note: "+o.note);
+  return t.join("\n");
+}
+function localCode(){ var c = "", a = "ACDEFGHJKMNPQRTUVWXY"; for(var i=0;i<3;i++) c += a[Math.floor(Math.random()*a.length)]; return "TU" + c + (Math.floor(Math.random()*90)+10); }
+$("place").addEventListener("click", function(){
+  if(!cart.length) return;
+  var ok = true, first = null;
+  function check(id, good){ var f = $(id).closest(".f"); f.classList.toggle("bad", !good); if(!good){ ok = false; first = first || $(id); } }
+  check("p-time", !!$("p-time").value);
+  check("p-name", $("p-name").value.trim().length>0);
+  check("p-phone", digits($("p-phone").value).length===10);
+  if(!ok){ first.focus(); return; }
+  var sel = $("p-time").selectedOptions[0];
+  var order = {loc:$("p-loc").value, when:sel.textContent, slot:$("p-time").value, name:$("p-name").value.trim(),
+    phone:digits($("p-phone").value), note:$("p-note").value.trim(),
+    items:cart.map(function(i){ return {id:i.id, milk:i.milk, size:i.size, extra:i.extra, sweet:i.sweet||"no", qty:i.qty}; }), total:total()};
+  var btn = $("place"); btn.disabled = true; btn.textContent = "Placing order";
+  var done = function(code, sent){
+    order.code = code; order.sent = sent; lastOrder = order;
+    cart = []; form.note = ""; $("p-note").value = ""; save(); renderCart();
+    showConf(order);
+    btn.textContent = "Place pickup order";
+  };
+  var ctl = window.AbortController ? new AbortController() : null;
+  var to = setTimeout(function(){ if(ctl) ctl.abort(); }, 8000);
+  fetch("/api/orders", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(order), signal:ctl?ctl.signal:undefined})
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function(j){ clearTimeout(to); done(j.code, true); })
+    .catch(function(){ clearTimeout(to); done(localCode(), false); });
+});
+function showConf(o){
+  $("cart-view").hidden = true; $("dr-foot").hidden = true;
+  var v = $("conf-view"); v.hidden = false;
+  v.innerHTML = '<div class="conf"><p class="eyebrow">'+(o.sent?"Order received":"Order saved on this device")+'</p>'+
+    '<p class="code">'+esc(o.code)+'</p><p>Show this code at the counter.<br><b>'+esc(o.when)+'</b></p>'+
+    (o.sent?'':'<p style="margin-top:8px;color:var(--ink-soft);font-size:.86rem">We could not reach the bar from here. Text this ticket to (404) 555 0186 so we see it.</p>')+
+    '<pre class="ticket" id="conf-ticket">'+esc(ticket(o))+'</pre>'+
+    '<button class="again" type="button" id="copy-ticket">Copy ticket</button>'+
+    '<button class="again" type="button" id="new-order">Start a new order</button></div>';
+  $("copy-ticket").addEventListener("click", function(){
+    var b = this, txt = ticket(o), fin = function(ok){ b.textContent = ok ? "Copied" : "Press and hold the ticket to copy"; setTimeout(function(){ b.textContent = "Copy ticket"; }, 2200); };
+    if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(function(){ fin(true); }, function(){ fin(false); }); else fin(false);
+  });
+  $("new-order").addEventListener("click", function(){
+    v.hidden = true; $("cart-view").hidden = false; $("dr-foot").hidden = false; closeCart();
+    $("menu").scrollIntoView({behavior:reduced?"auto":"smooth"});
+  });
+  $("cart-close").focus();
+}
+
+/* ---------- ingredients explorer ---------- */
+var ingKeys = Object.keys(ING);
+$("ings").innerHTML = ingKeys.map(function(k){
+  return '<button class="ing" type="button" aria-pressed="false" data-k="'+k+'"><i style="background:'+ING[k].c+'"></i><span><b>'+ING[k].n+'</b><small>'+ING[k].d+'</small></span></button>';
+}).join("");
+$("ings").addEventListener("click", function(e){
+  var b = e.target.closest(".ing"); if(!b) return;
+  var k = b.dataset.k;
+  $("ings").querySelectorAll(".ing").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+  var used = DRINKS.filter(function(d){ return ingsOf(d).indexOf(k)>=0; });
+  var html;
+  if(k==="almond"||k==="coconut") html = "<b>"+ING[k].n+"</b> can go in any drink on the menu, at no extra cost. Pick it on any card.";
+  else if(k==="oat") html = "<b>Oat milk</b> is in every drink by default"+(used.length?", including "+used.map(function(d){ return d.name; }).join(", "):"")+". Never an upcharge.";
+  else html = "<b>"+ING[k].n+"</b> is in " + used.map(function(d){ return '<a href="#layers" data-show="'+d.id+'">'+esc(d.name)+'</a>'; }).join(", ").replace(/, ([^,]*)$/," and $1") + ".";
+  $("ing-out").innerHTML = html;
+});
+$("ing-out").addEventListener("click", function(e){
+  var a = e.target.closest("[data-show]"); if(!a) return;
+  e.preventDefault(); selectDrink(a.dataset.show, true); $("layers").scrollIntoView({behavior:reduced?"auto":"smooth"});
+});
+
+/* ---------- Matcha & ___ ---------- */
+var words = ["Mats","Music","Run Club","Meditation","Cold Plunge","Networking"], wi = 0;
+if(!reduced) setInterval(function(){ wi = (wi+1)%words.length; $("blank").textContent = words[wi]; }, 1900);
+
+/* ---------- layer by layer ---------- */
+var cur = DRINKS[2], step = -1, playing = false, playTimer = null, cup3d = null;
+$("picker").innerHTML = DRINKS.map(function(d){
+  var top = d.layers.filter(function(l){ return l.t==="liquid"; })[0];
+  return '<button type="button" aria-pressed="false" data-id="'+d.id+'"><i style="background:'+ING[top.k].c+'"></i>'+esc(d.name)+'</button>';
+}).join("");
+function renderSteps(){
+  $("steps").innerHTML = cur.layers.map(function(l,i){
+    var cls = step<0 ? "" : i<step ? "past" : i===step ? "cur" : "future";
+    return '<li><button type="button" class="'+cls+'" data-i="'+i+'" style="--c:'+ING[l.k].c+'"'+(i===step?' aria-current="step"':'')+'>'+
+      '<span class="n">'+(i+1)+'</span><b>'+esc(ING[l.k].n)+(l.t==="dust"?" dusting":"")+'</b><span>'+esc(stepText(cur,l))+'</span></button></li>';
+  }).join("");
+  $("prev").disabled = step<=0;
+  $("next").disabled = step>=cur.layers.length-1;
+  var l = cur.layers[Math.max(0,step)];
+  if(step<0){ $("now-dot").style.background = "transparent"; $("now-name").textContent = cur.name; $("now-text").textContent = "Press pour to build it layer by layer."; }
+  else { $("now-dot").style.background = ING[l.k].c; $("now-name").textContent = (step+1)+" of "+cur.layers.length+": "+ING[l.k].n; $("now-text").textContent = cur.name; }
+}
+function goStep(i, animate){
+  step = Math.max(-1, Math.min(cur.layers.length-1, i));
+  renderSteps();
+  if(cup3d) cup3d.show(step, animate && !reduced);
+}
+function stopPlay(){ playing = false; clearTimeout(playTimer); $("pour").querySelector("span").textContent = "Pour it"; }
+function play(){
+  stopPlay(); playing = true; $("pour").querySelector("span").textContent = "Pouring";
+  goStep(-1, false);
+  var i = 0;
+  (function next(){
+    if(!playing) return;
+    goStep(i, true); i++;
+    if(i < cur.layers.length) playTimer = setTimeout(next, reduced?300:1150);
+    else playTimer = setTimeout(function(){ stopPlay(); $("pour").querySelector("span").textContent = "Pour again"; }, reduced?0:900);
+  })();
+}
+function selectDrink(id, autoplay){
+  cur = byId[id] || cur; stopPlay();
+  $("picker").querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.id===cur.id?"true":"false"); });
+  if(cup3d) cup3d.build(cur);
+  if(autoplay && !reduced) play(); else goStep(cur.layers.length-1, false);
+}
+$("picker").addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) selectDrink(b.dataset.id, true); });
+$("steps").addEventListener("click", function(e){ var b = e.target.closest("button[data-i]"); if(b){ stopPlay(); goStep(+b.dataset.i, true); } });
+$("pour").addEventListener("click", play);
+$("prev").addEventListener("click", function(){ stopPlay(); goStep(step-1, false); });
+$("next").addEventListener("click", function(){ stopPlay(); goStep(step+1, true); });
+$("lay-add").addEventListener("click", function(){ addItem({id:cur.id, milk:"oat", size:"16", extra:"no", sweet:cur.sweet?"no":undefined, qty:1}, this); });
+
+function initThree(){
+  if(!window.THREE) throw new Error("three.js did not load");
+  var canvas = $("cup-canvas"), stage = $("stage");
+  var renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 60);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9fb07c, .85));
+  var key = new THREE.DirectionalLight(0xffffff, .7); key.position.set(3,6,5); scene.add(key);
+  var rim = new THREE.DirectionalLight(0xffd6e4, .35); rim.position.set(-4,3,-4); scene.add(rim);
+  var root = new THREE.Group(); scene.add(root);
+  var cup = null, parts = [], H = 2.4, Rt = .82, Rb = .6, hot = false;
+  var rotY = .4, tilt = .1, pop = 1, dirty = true, onScreen = true;
+  var rAt = function(y){ return (Rb + (Rt-Rb)*(y/H)) * .95; };
+  var easeOut = function(t){ return 1-Math.pow(1-t,3); };
+
+  function dispose(o){ o.traverse(function(n){ if(n.geometry) n.geometry.dispose(); if(n.material) n.material.dispose(); }); }
+  function mat(c, extra){ var m = new THREE.MeshStandardMaterial({color:c, roughness:.55}); if(extra) for(var k in extra) m[k] = extra[k]; return m; }
+
+  function build(d){
+    if(cup){ root.remove(cup); dispose(cup); }
+    cup = new THREE.Group(); parts = [];
+    hot = d.temp==="hot";
+    H = hot ? 1.55 : 2.4; Rt = hot ? .98 : .82; Rb = hot ? .82 : .6;
+    var liqTop = 0;
+    d.layers.forEach(function(l){
+      var g = new THREE.Group(), p = {l:l, g:g, t:0, target:0};
+      if(l.t==="liquid" || l.t==="foam"){
+        var y0 = .04 + l.a*H, y1 = .04 + l.b*H, h = y1-y0;
+        var m = new THREE.Mesh(new THREE.CylinderGeometry(rAt(y1), rAt(y0), h, 48, 1), mat(ING[l.k].c, l.t==="foam"?{roughness:.95}:null));
+        if(hot) m.material.color.multiplyScalar(.72); // the hot surface faces the lights head on
+        m.position.y = h/2; g.add(m); g.position.y = y0; p.h = h;
+        liqTop = Math.max(liqTop, y1);
+      } else if(l.t==="ice"){
+        var im = mat(0xffffff, {transparent:true, opacity:.55, roughness:.1, depthWrite:false});
+        [[.3,.0,.28],[-.32,-.06,.1],[.04,.02,-.36],[-.16,-.1,-.2],[.36,-.12,-.16],[-.05,.05,.2]].forEach(function(q,i){
+          var c = new THREE.Mesh(new THREE.BoxGeometry(.3,.3,.3), im);
+          c.userData.rest = {x:q[0], y:q[1], z:q[2], rx:i*.9+.3, ry:i*1.7};
+          c.renderOrder = 2; g.add(c);
+        });
+        p.ice = true;
+      } else if(l.t==="dust"){
+        p.dust = true;
+      } else if(l.t==="side"){
+        var side = new THREE.Group();
+        var dish = new THREE.Mesh(new THREE.CylinderGeometry(.34,.26,.16,32), mat(0xF4F0E2, {roughness:.6}));
+        dish.position.y = .08; side.add(dish);
+        [[0,.2,0,.2],[.08,.3,.04,.15],[-.06,.34,-.03,.12]].forEach(function(s){
+          var b = new THREE.Mesh(new THREE.SphereGeometry(s[3],20,16), mat(0xffffff,{roughness:.9})); b.position.set(s[0],s[1],s[2]); side.add(b);
+        });
+        side.position.set(Rt+.62, 0, .25); g.add(side);
+      }
+      cup.add(g); parts.push(p);
+    });
+    // ice rests around the final surface; dust sits on the top layer
+    var top = .04 + Math.max.apply(null, d.layers.filter(function(l){ return l.t==="liquid"||l.t==="foam"; }).map(function(l){ return l.b; })) * H;
+    var liquidTop = .04 + Math.max.apply(null, d.layers.filter(function(l){ return l.t==="liquid"; }).map(function(l){ return l.b; })) * H;
+    parts.forEach(function(p){
+      if(p.ice){ p.g.children.forEach(function(c){ var r = c.userData.rest, s = rAt(liquidTop)/.75; c.userData.rest.Y = liquidTop - .06 + r.y; c.userData.rest.X = r.x*s; c.userData.rest.Z = r.z*s; }); }
+      if(p.dust){
+        var dm = new THREE.Mesh(new THREE.CircleGeometry(rAt(top)*(hot?.3:.55), 40), mat(ING[p.l.k].c, {roughness:.95, transparent:true, opacity:hot?.7:.9}));
+        if(hot) dm.material.color.multiplyScalar(.8);
+        dm.rotation.x = -Math.PI/2; dm.position.y = top + .006; p.g.add(dm);
+      }
+    });
+    // vessel
+    var wall = new THREE.Mesh(new THREE.CylinderGeometry(Rt, Rb, H, 56, 1, true),
+      hot ? mat(0xF4F0E2, {roughness:.6, side:THREE.DoubleSide})
+          : mat(0xffffff, {transparent:true, opacity:.18, roughness:.06, side:THREE.DoubleSide, depthWrite:false}));
+    wall.position.y = H/2; wall.renderOrder = 3; cup.add(wall);
+    var base = new THREE.Mesh(new THREE.CylinderGeometry(Rb, Rb*.97, .05, 48),
+      hot ? mat(0xE9E4D3, {roughness:.7}) : mat(0xffffff, {transparent:true, opacity:.4, roughness:.1, depthWrite:false}));
+    base.position.y = .025; cup.add(base);
+    var lip = new THREE.Mesh(new THREE.TorusGeometry(Rt, hot?.04:.022, 10, 64),
+      hot ? mat(0xF4F0E2, {roughness:.6}) : mat(0xffffff, {transparent:true, opacity:.75, roughness:.1}));
+    lip.rotation.x = Math.PI/2; lip.position.y = H; lip.renderOrder = 4; cup.add(lip);
+    if(hot){
+      var handle = new THREE.Mesh(new THREE.TorusGeometry(.34, .075, 12, 32, Math.PI*1.15), mat(0xF4F0E2, {roughness:.6}));
+      handle.position.set(-(Rt*.9+.16), H*.52, 0); handle.rotation.z = Math.PI*.42; cup.add(handle);
+    } else {
+      var straw = new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,H*1.2,14), mat(0xD93B68, {roughness:.4}));
+      straw.position.set(.22, H*.66, -.06); straw.rotation.z = -.2; cup.add(straw); straw.visible = false;
+      parts.straw = straw;
+    }
+    cup.position.y = -H/2 - (hot?.1:0);
+    root.add(cup);
+    camera.position.set(0, 1.9, hot ? 6.6 : 7.8);
+    camera.lookAt(0, hot ? -.15 : .05, 0);
+    pop = reduced ? 1 : .9;
+    parts.forEach(apply);
+    dirty = true;
+  }
+
+  function apply(p){
+    var t = easeOut(Math.max(0, Math.min(1, p.t)));
+    p.g.visible = p.t > 0.001;
+    if(p.h){ p.g.scale.y = Math.max(.001, t); }
+    else if(p.ice){
+      p.g.children.forEach(function(c,i){ var r = c.userData.rest, k = Math.max(0, Math.min(1, p.t*1.4 - i*.08)), e = easeOut(k);
+        c.position.set(r.X, r.Y + (1-e)*2.2, r.Z); c.rotation.set(r.rx + (1-e)*2, r.ry, 0); });
+    } else { p.g.scale.setScalar(Math.max(.001, t)); if(p.dust) p.g.scale.y = 1; }
+  }
+
+  function show(upto, animate){
+    parts.forEach(function(p,i){ p.target = i<=upto ? 1 : 0; if(!animate || i<upto || p.target===0) p.t = p.target; else if(i===upto) p.t = Math.min(p.t, 0); apply(p); });
+    if(parts.straw) parts.straw.visible = upto>=parts.length-1;
+    dirty = true;
+  }
+
+  function resize(){ var w = stage.clientWidth, h = stage.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); dirty = true; }
+  if(window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener("resize", resize);
+  if("IntersectionObserver" in window) new IntersectionObserver(function(es){ onScreen = es[0].isIntersecting; }).observe(stage);
+
+  var drag = null, dragged = false;
+  canvas.addEventListener("pointerdown", function(e){ drag = {x:e.clientX, y:e.clientY, id:e.pointerId}; if(!dragged){ dragged = true; $("hint").style.opacity = "0"; } });
+  window.addEventListener("pointermove", function(e){
+    if(!drag || e.pointerId!==drag.id) return;
+    rotY += (e.clientX-drag.x)*.011; tilt = Math.max(-.2, Math.min(.45, tilt + (e.clientY-drag.y)*.004));
+    drag.x = e.clientX; drag.y = e.clientY; dirty = true;
+  });
+  ["pointerup","pointercancel"].forEach(function(n){ window.addEventListener(n, function(){ drag = null; }); });
+
+  var last = 0;
+  function frame(ts){
+    requestAnimationFrame(frame);
+    var dt = Math.min(.05, (ts - (last||ts))/1000); last = ts;
+    if(document.hidden || !onScreen) return;
+    var moving = false;
+    if(!drag && !reduced){ rotY += .25*dt; moving = true; }
+    parts.forEach(function(p){ if(p.t < p.target){ p.t = Math.min(p.target, p.t + dt/.85); apply(p); moving = true; } });
+    if(Math.abs(1-pop) > .001){ pop += (1-pop)*.14; moving = true; } else pop = 1;
+    if(!moving && !dirty) return;
+    dirty = false;
+    root.rotation.set(tilt, rotY, 0); root.scale.setScalar(pop);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+  return {build:build, show:show, resize:resize};
+}
+
+try{ cup3d = initThree(); }
+catch(err){ cup3d = null; $("nogl").style.display = "grid"; $("cup-canvas").style.display = "none"; $("hint").style.display = "none"; }
+if(cup3d) setTimeout(cup3d.resize, 0);
+selectDrink("berry", false);
+// pour automatically the first time the section comes into view
+if(!reduced && "IntersectionObserver" in window){
+  var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); if(step===cur.layers.length-1 && !playing) play(); } }, {threshold:.45});
+  io.observe($("stage"));
+}
+renderCart();
+})();
+</script>
+</body>
+</html>
